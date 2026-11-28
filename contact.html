@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sakshyam Subedi</title>
+  <link rel="stylesheet" type="text/css" href="style.css">
+  <link rel="stylesheet"href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="icon" type="image/svg+xml" href="Sakshyam.png">
+</head>
+
+<body>
+   <nav class="navbar">
+      <a class="logo" href="index.html">SAKSHYAM SUBEDI</a>
+    </a>
+    <div class="nav-links">
+    <a href="index.html">HOME</a>
+    <a href="about.html">ABOUT ME</a>
+     <a href="Contact.html">GET IN TOUCH</a>
+    </a>
+    </nav>
+    <main>
+    <section class="contact-section">
+      <div class="contact-heading">
+        <p class="section-eyebrow">LET’S CONNECT</p>
+        <h1>GET IN <span>TOUCH.</span></h1>
+                <p>Have a question or want to say hello? Send me a message.</p>
+             <!-- Add below the Get in Touch paragraph inside .contact-intro -->
+<section class="mini-game" aria-labelledby="game-title">
+  <div class="game-heading">
+    <div>
+      <p class="game-kicker">TAKE A BREAK</p>
+      <h2 id="game-title">Tic-Tac-Toe</h2>
+    </div>
+    <button class="game-reset" id="reset-game" type="button">Reset</button>
+  </div>
+
+  <p class="game-status" id="game-status" aria-live="polite">Player X’s turn</p>
+
+  <div class="game-board" aria-label="Tic-Tac-Toe board">
+    <button class="game-cell" type="button" aria-label="Row 1, column 1"></button>
+    <button class="game-cell" type="button" aria-label="Row 1, column 2"></button>
+    <button class="game-cell" type="button" aria-label="Row 1, column 3"></button>
+    <button class="game-cell" type="button" aria-label="Row 2, column 1"></button>
+    <button class="game-cell" type="button" aria-label="Row 2, column 2"></button>
+    <button class="game-cell" type="button" aria-label="Row 2, column 3"></button>
+    <button class="game-cell" type="button" aria-label="Row 3, column 1"></button>
+    <button class="game-cell" type="button" aria-label="Row 3, column 2"></button>
+    <button class="game-cell" type="button" aria-label="Row 3, column 3"></button>
+  </div>
+</section>
+      </div>
+
+      <form class="contact-form" id="contact-form">
+  <label for="visitor-name">Your name</label>
+  <input
+    id="visitor-name"
+    name="name"
+    type="text"
+    autocomplete="name"
+    required
+  >
+
+  <label for="visitor-email">Your email address</label>
+  <input
+    id="visitor-email"
+    name="email"
+    type="email"
+    autocomplete="email"
+    required
+  >
+
+  <label for="visitor-phone">Your contact number</label>
+  <input
+    id="visitor-phone"
+    name="phone"
+    type="tel"
+    autocomplete="tel"
+    required
+  >
+
+  <label for="visitor-message">Your message</label>
+  <textarea
+    id="visitor-message"
+    name="message"
+    rows="6"
+    required
+  ></textarea>
+        <button type="submit">
+          <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+          Continue to WhatsApp
+        </button>
+
+        <p class="form-note">
+          WhatsApp will open with your message ready to review and send.
+        </p>
+      </form>
+    </section>
+  </main>
+  </div>
+  <footer class="site-footer">
+  <div class="footer-main">
+    <a class="footer-school-name" href="index.html">SAKSHYAM SUBEDI</a>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="contact.html">CONTACT</a>
+       <span class="footer-dot">•</span>
+      <a href="about.html">ABOUT</a>
+    </nav>
+    <div class="footer-social">
+  <a href="https://www.facebook.com/sakshyam.subedi.473226"
+     class="social-link" aria-label="Facebook">
+    <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+  </a>
+
+  <a href="https://www.instagram.com/sakshyam_18/?hl=en"
+     class="social-link" aria-label="Instagram">
+    <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+  </a>
+
+  <a href="https://wa.me/9779826169155"
+     class="social-link" aria-label="YouTube">
+    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+  </a>
+</div>
+
+  <div class="footer-bottom">
+</footer>
+<script>
+  const contactForm = document.getElementById("contact-form");
+
+  contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const formData = new FormData(contactForm);
+    const name = formData.get("name").trim();
+    const email = formData.get("email").trim();
+    const phone = formData.get("phone").trim();
+    const message = formData.get("message").trim();
+
+    const whatsappMessage =
+      `Hello Sakshyam,\n\n` +
+      `Name: ${name}\n` +
+      `Email: ${email}\n` +
+      `Contact number: ${phone}\n\n` +
+      `Message: ${message}`;
+
+    const whatsappNumber = "PARENT_OR_GUARDIAN_MANAGED_NUMBER";
+    const whatsappUrl =
+      `https://wa.me/9779826169155?text=${encodeURIComponent(whatsappMessage)}`;
+
+    window.location.href = whatsappUrl;
+  });
+    // Add inside your existing script
+const gameCells = Array.from(document.querySelectorAll(".game-cell"));
+const gameStatus = document.getElementById("game-status");
+const resetGameButton = document.getElementById("reset-game");
+
+const winningPatterns = [
+  [0, 1, 2], [3, 4, 5], [6, 7, 8],
+  [0, 3, 6], [1, 4, 7], [2, 5, 8],
+  [0, 4, 8], [2, 4, 6]
+];
+
+let gameBoard = Array(9).fill("");
+let currentPlayer = "X";
+let gameFinished = false;
+
+function resetGame() {
+  gameBoard = Array(9).fill("");
+  currentPlayer = "X";
+  gameFinished = false;
+  gameStatus.textContent = "Player X’s turn";
+
+  gameCells.forEach((cell, index) => {
+    const row = Math.floor(index / 3) + 1;
+    const column = (index % 3) + 1;
+
+    cell.textContent = "";
+    cell.disabled = false;
+    cell.classList.remove("is-winner");
+    cell.setAttribute("aria-label", `Row ${row}, column ${column}`);
+  });
+}
+
+gameCells.forEach((cell, index) => {
+  cell.addEventListener("click", () => {
+    if (gameFinished || gameBoard[index]) return;
+
+    gameBoard[index] = currentPlayer;
+    cell.textContent = currentPlayer;
+    cell.disabled = true;
+    cell.setAttribute(
+      "aria-label",
+      `Row ${Math.floor(index / 3) + 1}, column ${(index % 3) + 1}, ${currentPlayer}`
+    );
+
+    const winningPattern = winningPatterns.find(([a, b, c]) =>
+      gameBoard[a] &&
+      gameBoard[a] === gameBoard[b] &&
+      gameBoard[a] === gameBoard[c]
+    );
+
+    if (winningPattern) {
+      gameFinished = true;
+      gameStatus.textContent = `Player ${currentPlayer} wins!`;
+
+      winningPattern.forEach((winningIndex) => {
+        gameCells[winningIndex].classList.add("is-winner");
+      });
+
+      gameCells.forEach((gameCell) => {
+        gameCell.disabled = true;
+      });
+    } else if (gameBoard.every(Boolean)) {
+      gameFinished = true;
+      gameStatus.textContent = "It’s a draw!";
+    } else {
+      currentPlayer = currentPlayer === "X" ? "O" : "X";
+      gameStatus.textContent = `Player ${currentPlayer}’s turn`;
+    }
+  });
+});
+
+resetGameButton.addEventListener("click", resetGame);
+  </script>
+</div>
+</body>
+</html>
